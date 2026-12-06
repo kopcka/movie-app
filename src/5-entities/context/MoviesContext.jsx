@@ -5,7 +5,7 @@ export const MoviesContext = createContext({})
 
 export const MoviesProvider = (props) => {
 
-  const { children }= props
+  const { children } = props
   
   const [movies, setMovies] = useState([])
 

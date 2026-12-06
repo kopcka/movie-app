@@ -1,16 +1,74 @@
-# React + Vite
+# Movie App
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Сайт с популярными фильмами по макету из Figma. На главной странице большой баннер с фильмом, под ним карусель постеров, в шапке поиск. Данные берутся из API TMDB.
 
-Currently, two official plugins are available:
+**Демо:** https://kopcka.github.io/movie-app/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+![Movie App](./movie.png)
+![Movie Page](./movie2.png)
 
-## React Compiler
+## Возможности
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Баннер с фоновой картинкой фильма, затемнением и информацией: название, рейтинг, число оценок, дата выхода
+- Описание обрезается до трёх строк, кнопки «See more» и «See less» раскрывают и сворачивают его
+- Карусель постеров со стрелками «назад» и «вперёд» (листание по кругу), активный фильм подсвечен и увеличен
+- Клик по постеру открывает отдельную страницу фильма (`/movie/:id`) с фоном и описанием
+- Кнопка «Watch trailer» открывает окно с трейлером с YouTube
+- Поиск по названию в шапке с выпадающим списком подсказок
+- Состояния загрузки и ошибки при запросе данных
 
-## Expanding the Oxlint configuration
+## Технологии
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- React и Vite
+- React Router
+- SCSS (CSS-модули)
+- Context API для общего состояния (список фильмов, выбранный фильм, загрузка и ошибка)
+- [TMDB API](https://www.themoviedb.org/documentation/api)
+- GitHub Pages для публикации
+
+## Запуск локально
+
+1. Получи токен доступа TMDB (API Read Access Token) в настройках аккаунта на themoviedb.org.
+2. Выполни команды:
+
+```bash
+git clone https://github.com/kopcka/movie-app.git
+cd movie-app
+npm install
+```
+
+3. В корне проекта создай файл `.env` и впиши токен:
+
+```
+VITE_TMDB_TOKEN=твой_токен
+```
+
+4. Запусти проект:
+
+```bash
+npm run dev
+```
+
+Файл `.env` добавлен в `.gitignore`, чтобы токен не попал в репозиторий.
+
+## Структура проекта
+
+Код разложен по слоям в духе Feature-Sliced Design: слой может импортировать только из слоёв ниже себя.
+
+```
+src/
+  1-app/        # точка входа и корневой компонент
+  2-pages/      # страницы: MainPage, MoviePage
+  3-widgets/    # крупные блоки интерфейса (Header)
+  4-features/   # поиск фильмов, карусель
+  5-entities/   # контекст с данными о фильмах (MoviesProvider)
+  6-shared/     # запросы к API (tmdb), общие ресурсы
+```
+
+## Планы
+
+- Кнопка «Watch now» пока показывает окно-заглушку «soon», нужно добавить настоящее действие
+
+## Источник данных
+
+This product uses the TMDB API but is not endorsed or certified by [TMDB](https://www.themoviedb.org/).
